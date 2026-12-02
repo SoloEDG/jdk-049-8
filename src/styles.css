@@ -514,3 +514,422 @@ button:not(:disabled):hover {
     min-height: 43px;
   }
 }
+
+.mode-switch {
+  display: flex;
+  gap: 0;
+  border: 1px solid #b5bba7;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.mode-switch button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-right: 1px solid #b5bba7;
+  background: var(--paper);
+  font-size: 12px;
+}
+.mode-switch button:last-child {
+  border-right: 0;
+}
+.mode-switch button[data-active="true"] {
+  background: #354835;
+  color: #f4f8e9;
+}
+.compass-layout {
+  grid-template-columns: 230px minmax(420px, 1fr) 330px;
+}
+.compass-stage {
+  padding: 12px;
+  background: #1a211b;
+}
+.compass-window svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.4;
+  border: 1px solid #3a4738;
+  border-radius: 3px;
+  background: #1d241d;
+}
+.compass-ghosts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 9px 2px 1px;
+  font-size: 10.5px;
+  color: #93a28a;
+}
+.compass-ghosts span[data-ok="true"] {
+  color: #cfe2a0;
+}
+.compass-ghosts span[data-ok="false"] {
+  color: #cf8b78;
+}
+.compass-stage-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  right: 22px;
+  bottom: 20px;
+  padding: 6px 9px;
+  font-size: 11px;
+  background: #252e24e8;
+  color: #d6e3ba;
+  border: 1px solid #3c4a38;
+  border-radius: 3px;
+  pointer-events: none;
+}
+.compass {
+  padding-top: 2px;
+}
+.compass-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #acae9c;
+  padding-top: 13px;
+}
+.compass-head p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.compass-head h2 {
+  font-size: 20px;
+}
+.compass-code {
+  font-family: "IBM Plex Mono", monospace;
+  color: #40563f;
+}
+.compass-detent {
+  font: 11px "IBM Plex Mono", monospace;
+  padding: 4px 7px;
+  border: 1px solid #b5bba7;
+  border-radius: 3px;
+  color: #40563f;
+  white-space: nowrap;
+}
+.compass-opening {
+  margin: 10px 0 13px;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: #56624f;
+}
+.compass-transport {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+.compass-track {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2px;
+  min-height: 46px;
+  padding-top: 9px;
+}
+.compass-track .stop {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  padding: 2px 1px;
+  flex: 1;
+  min-width: 0;
+}
+.compass-track .stop i {
+  width: 1.5px;
+  height: 13px;
+  background: #8b9684;
+}
+.compass-track .stop[data-far="true"] i {
+  background: #6d7f66;
+  height: 18px;
+}
+.compass-track .stop small {
+  font: 8.5px "IBM Plex Mono", monospace;
+  color: var(--muted);
+}
+.compass-track .stop[data-active="true"] i {
+  background: #2f462d;
+  width: 3px;
+  height: 20px;
+}
+.compass-track .stop[data-active="true"] small {
+  color: #23341f;
+  font-weight: 700;
+}
+.compass-ranges {
+  border-top: 1px dashed #c2c7b5;
+  border-bottom: 1px dashed #c2c7b5;
+  margin: 9px 0;
+  padding: 4px 0;
+}
+.compass-ranges .range-row {
+  grid-template-columns: 34px 1fr 54px;
+}
+.compass-actions {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 11px;
+}
+.compass-verdict {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-left: 3px solid #7c8265;
+  background: #ececdf;
+}
+.compass-verdict strong {
+  font-size: 13px;
+}
+.compass-verdict span {
+  font: 10.5px "IBM Plex Mono", monospace;
+  color: var(--muted);
+}
+.compass-verdict[data-verdict="exact"] {
+  border-left-color: #6d8a2c;
+  background: #eef3dc;
+}
+.compass-verdict[data-verdict="approx"] {
+  border-left-color: #a5b160;
+  background: #eef0dd;
+}
+.compass-verdict[data-verdict="none"] {
+  border-left-color: #b27a63;
+}
+.compass-candidates {
+  display: grid;
+  gap: 3px;
+  margin: 8px 0 0;
+  font-size: 11px;
+}
+.compass-candidates span {
+  padding: 4px 6px;
+  border-bottom: 1px solid #d5d8c7;
+  color: #7b8475;
+}
+.compass-candidates span[data-ok="true"] {
+  color: #2c3b27;
+  background: #e5ebd3;
+}
+.compass-candidates span[data-exact="true"]::after {
+  content: " · 精确";
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9.5px;
+  color: #59702a;
+}
+.compass-log {
+  margin: 11px 0 0;
+  padding: 0;
+  list-style: none;
+  max-height: 190px;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+}
+.compass-log li {
+  display: grid;
+  grid-template-columns: 22px 42px 42px 1fr 52px auto;
+  gap: 5px;
+  align-items: center;
+  min-height: 30px;
+  font: 10px "IBM Plex Mono", monospace;
+  border-bottom: 1px solid #d8dbca;
+  color: #4d5846;
+}
+.compass-log li.empty {
+  display: block;
+  padding: 9px 0;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11px;
+}
+.compass-log span[data-verdict="exact"] {
+  color: #4e6a1f;
+  font-weight: 700;
+}
+.compass-log span[data-verdict="approx"] {
+  color: #6c7a35;
+}
+.compass-log span[data-verdict="none"] {
+  color: #9c6a52;
+}
+.log-jump {
+  border: 1px solid #c0c6b0;
+  border-radius: 2px;
+  background: var(--paper);
+  font-size: 9.5px;
+  padding: 2px 5px;
+}
+.compass-advice {
+  margin: 11px 0;
+  padding: 9px 10px;
+  border: 1px dashed #a8b192;
+  border-radius: 3px;
+  background: #eef0e1;
+  display: grid;
+  gap: 4px;
+}
+.compass-advice strong {
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: #4b6042;
+}
+.compass-advice span {
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.compass-advice[data-kind="none"] {
+  border-color: #c9a08e;
+  background: #f2e8e1;
+}
+.advice-jump {
+  justify-self: start;
+  border: 1px solid #9daa86;
+  border-radius: 2px;
+  background: #f6f8ea;
+  font-size: 10px;
+  padding: 3px 7px;
+}
+.compass-door {
+  border-top: 1px solid #acae9c;
+  padding-top: 11px;
+  margin-top: 11px;
+  display: grid;
+  gap: 7px;
+}
+.door-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+}
+.compass-door[data-open="true"] .door-state {
+  color: #4a6a1d;
+}
+.compass-door > p {
+  font-size: 11px;
+  line-height: 1.65;
+  color: #56624f;
+}
+.door-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font: 10px "IBM Plex Mono", monospace;
+  color: var(--muted);
+}
+.compass-archive .archive-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 54px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 0 4px;
+  text-align: left;
+}
+.compass-archive .archive-row:hover {
+  background: #e1e6d3;
+}
+.compass-archive li[data-active="true"] .archive-row {
+  background: #dbe1c8;
+}
+.archive-icon {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 3px;
+  background: #263527;
+  color: var(--acid);
+}
+.archive-text {
+  flex: 1;
+  min-width: 0;
+}
+.archive-text strong {
+  display: block;
+  font-size: 12px;
+}
+.archive-text small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.archive-count {
+  font: 9.5px "IBM Plex Mono", monospace;
+  color: var(--muted);
+}
+@media (max-width: 1120px) {
+  .compass-layout {
+    grid-template-columns: 175px minmax(340px, 1fr) 270px;
+  }
+}
+@media (max-width: 880px) {
+  .compass-layout {
+    grid-template-columns: minmax(0, 1fr) 268px;
+  }
+}
+@media (max-width: 650px) {
+  .mode-switch button {
+    padding: 0 9px;
+    font-size: 11px;
+  }
+  .compass-layout {
+    display: flex;
+  }
+}
+.compass-planned {
+  display: grid;
+  gap: 4px;
+  margin: 11px 0;
+  padding: 9px 10px;
+  background: #eff0e5;
+  border: 1px solid #d3d7c4;
+  border-radius: 3px;
+}
+.planned-head {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: #4b6042;
+}
+.planned-row {
+  display: grid;
+  gap: 1px;
+  padding: 4px 0;
+  border-top: 1px solid #dfe2d2;
+  font: 10px "IBM Plex Mono", monospace;
+  color: #4d5846;
+}
+.planned-row strong {
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 11px;
+  color: #2f3d2a;
+}
+.compass-planned small {
+  font-size: 10px;
+  line-height: 1.55;
+  color: var(--muted);
+  padding-top: 3px;
+  border-top: 1px dashed #d3d7c4;
+}
+.door-meta em {
+  font-style: normal;
+  color: #6c7a5c;
+}
+.trial-note {
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #8a5b45;
+}
